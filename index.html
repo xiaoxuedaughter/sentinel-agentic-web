@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel — PR Security Agent</title>
+<meta name="description" content="A browser-local multi-agent pull-request reviewer: leaked secrets, breaking changes, code smells. Deterministic scan needs no API key.">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="shield" aria-hidden="true">🛡</span>
+    <div><h1>Sentinel</h1><p>PR security agent · runs in your browser</p></div></div>
+  <nav><a href="agent-manifest.json">agent-manifest.json</a><a href="sentinel.network.json">network</a><a href="links.json">links</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h2>Paste a diff. Get a security report.<br>Your code never has to leave this tab.</h2>
+    <p>Sentinel is an <strong>agentic website</strong>: it publishes a portable multi-agent network
+    (<code>sentinel_frontman</code> → diff analyst, secret scanner, breaking-change auditor, release-notes writer)
+    that any compatible browser runtime can load and run. The deterministic checks run locally with
+    <strong>no API key</strong>. Add your own key only if you want the agents to explain and prioritize findings.</p>
+    <ul class="chips"><li>🔑 Leaked secrets</li><li>💥 Breaking changes</li><li>🧹 Code smells</li><li>📝 Release notes</li><li>🔒 sly_data deny-by-default</li></ul>
+  </section>
+
+  <section class="card" id="scanner">
+    <h3>1 · Local scan <span class="tag">no key needed</span></h3>
+    <label for="diff">Unified git diff</label>
+    <textarea id="diff" rows="12" spellcheck="false" placeholder="diff --git a/src/app.py b/src/app.py&#10;@@ ... @@&#10;+ your added lines"></textarea>
+    <div class="row">
+      <button id="scan" class="primary">Run local scan</button>
+      <button id="sample">Load sample diff (fake key)</button>
+      <span id="scan-status" role="status"></span>
+    </div>
+    <div id="report" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="agent">
+    <h3>2 · Ask the agent network <span class="tag">bring your own key</span></h3>
+    <details id="byok">
+      <summary>⚙ AI model settings (BYOK)</summary>
+      <p class="note">Your key stays in this browser and is sent only to the router you choose — never to this
+      site (there is no server), never to a peer site, and never inside agent prompts. It is kept in memory
+      unless you tick “remember”, which stores it in this origin's localStorage. Use a low-spending-limit key.</p>
+      <label>Router base URL <input id="router" value="https://api.otari.ai/api/v1" autocomplete="off"></label>
+      <label>Model <input id="model" value="alibaba/qwen3.8-flash" autocomplete="off"></label>
+      <label>API key <input id="apikey" type="password" placeholder="Paste your Otari / OpenAI-compatible API key" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="remember"> Remember key in this browser (localStorage)</label>
+      <button id="forget" type="button">Forget saved key</button>
+    </details>
+    <div id="chat" aria-live="polite">
+      <div class="msg agent">Hi — I'm Sentinel. Paste a diff above for a free local scan, or ask me here (with your key) to review, explain, or write release notes. Try: “Scan this diff for leaked secrets” after loading the sample.</div>
+    </div>
+    <form id="chat-form">
+      <textarea id="chat-input" data-agent-check="input" rows="3" placeholder="Ask Sentinel… e.g. What do you check, and does my diff leave the browser?"></textarea>
+      <button class="primary" type="submit" data-agent-check="send">Send</button>
+    </form>
+    <div class="row samples">
+      <button data-q="What does Sentinel check, and does my diff leave the browser?">What do you check?</button>
+      <button data-q="Use your sample diff tool, scan it, and explain the findings and what to fix first.">Scan the sample diff</button>
+      <button data-q="Book me a flight to Tokyo.">Book a flight (should decline)</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>For other agents</h3>
+    <p>This site publishes <a href="agent-manifest.json"><code>agent-manifest.json</code></a>,
+    <a href="sentinel.network.json"><code>sentinel.network.json</code></a> (resolved network, JSON Schema inputs,
+    named-field <code>sly_data</code> rules) and <a href="links.json"><code>links.json</code></a>.
+    The network URL is this folder + <code>/sentinel</code>. Grounded site actions:
+    <code>website_scan_diff</code>, <code>website_get_sample_diff</code>, <code>website_get_capabilities</code> — all read-only, all local.</p>
+  </section>
+</main>
+<footer>Sentinel · Open Agentic Web Challenge entry · deterministic checks ported from the open-source mcp-git-sentinel MCP server · pattern-based, not a proof of correctness.</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

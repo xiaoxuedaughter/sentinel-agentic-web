@@ -1,0 +1,71 @@
+{
+  "brand": "Sentinel \u2014 PR Security Agent",
+  "networks": [
+    {
+      "name": "sentinel",
+      "front_man": "sentinel_frontman",
+      "hocon": "./sentinel.network.json",
+      "description": "Paste a git diff and get a local-first pull-request security report: leaked secrets, breaking changes, code smells, and release notes. Runs in your browser; deterministic scan needs no API key.",
+      "tags": [
+        "agentified-website",
+        "code-review",
+        "security"
+      ],
+      "sample_queries": [
+        "Scan this diff for leaked secrets and breaking changes.",
+        "What does Sentinel check, and does my diff leave the browser?",
+        "Generate release notes from these commit messages.",
+        "Book me a flight to Tokyo."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites. A visitor's diff is never sent to a peer; sly_data is deny-by-default."
+  },
+  "theme": {
+    "primary": "#0f5132"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sentinel",
+        "front_man": "sentinel_frontman",
+        "aliases": [
+          "sentinel",
+          "sentinel_frontman"
+        ],
+        "url": "sentinel"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "scan_diff",
+      "get_sample_diff",
+      "get_capabilities"
+    ]
+  }
+}
