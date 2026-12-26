@@ -29,8 +29,8 @@ const SMELLS = [
 ];
 
 export function redact(value) {
-  if (!value || value.length <= 8) return "********";
-  return value.slice(0, 4) + "…" + value.slice(-2) + ` (${value.length} chars)`;
+  if (!value) return "********";
+  return `******** (${value.length} chars)`;
 }
 
 export function parseDiff(diffText) {

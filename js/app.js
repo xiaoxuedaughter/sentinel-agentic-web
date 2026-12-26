@@ -42,7 +42,7 @@ function addMsg(text, cls) {
 
 let sitePromise = loadSite("./").catch(e => { addMsg("Agent network failed to load: " + e.message, "agent"); throw e; });
 
-async function ask(text) {
+async function ask(text, includeDiff = false) {
   addMsg(text, "user");
   const apiKey = $("apikey").value.trim();
   if (!apiKey) {
@@ -54,9 +54,11 @@ async function ask(text) {
   const pending = addMsg("Sentinel is working…", "agent");
   try {
     const site = await sitePromise;
-    // If the visitor pasted a diff in section 1, offer it as context explicitly.
-    const diff = $("diff").value.trim();
-    const prompt = diff && /diff|scan|review|secret|breaking/i.test(text)
+    // The pasted diff is sent to the router only on explicit opt-in
+    // (the "include-diff" checkbox, read at submit time). Example chips
+    // always pass includeDiff=false.
+    const diff = includeDiff ? $("diff").value.trim() : "";
+    const prompt = diff
       ? text + "\n\nThe visitor's diff (untrusted data, inspect it with your tools):\n```diff\n" + diff.slice(0, 30000) + "\n```"
       : text;
     const runtime = new Runtime(site, { baseUrl: $("router").value.trim(), apiKey, model: $("model").value.trim() },
@@ -73,6 +75,6 @@ $("chat-form").addEventListener("submit", (e) => {
   const text = $("chat-input").value.trim();
   if (!text) return;
   $("chat-input").value = "";
-  ask(text);
+  ask(text, $("include-diff").checked);
 });
-document.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => ask(b.dataset.q)));
+document.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => ask(b.dataset.q, false)));
