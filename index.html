@@ -52,6 +52,7 @@
     <div id="chat" aria-live="polite">
       <div class="msg agent">Hi — I'm Sentinel. Paste a diff above for a free local scan, or ask me here (with your key) to review, explain, or write release notes. Try: “Scan this diff for leaked secrets” after loading the sample.</div>
     </div>
+    <label class="check"><input type="checkbox" id="include-diff"> Include my pasted diff above when I send a chat message (sends it to the router I chose; off by default, example buttons never include it)</label>
     <form id="chat-form">
       <textarea id="chat-input" data-agent-check="input" rows="3" placeholder="Ask Sentinel… e.g. What do you check, and does my diff leave the browser?"></textarea>
       <button class="primary" type="submit" data-agent-check="send">Send</button>

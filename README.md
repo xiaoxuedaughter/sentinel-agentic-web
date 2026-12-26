@@ -35,9 +35,13 @@ allow rules only (`report_id`), so a visitor's diff never flows to a peer site.
 ## Privacy model
 
 - Deterministic scanning is pure local computation; the diff is not transmitted.
+  In BYOK chat the pasted diff is sent to the visitor-chosen router only if the
+  visitor explicitly ticks "Include my pasted diff" (off by default); example
+  buttons never include it.
 - BYOK: the key lives in page memory (localStorage only on explicit opt-in), is sent
   only to the visitor-chosen router, and never appears in prompts, manifests, or peer requests.
-- Secrets found in a diff are reported redacted; the full value never enters the report.
+- Secrets found in a diff are reported as a fixed `********` plus length only —
+  no characters of the value are echoed, and the full value never enters the report.
 
 ## Run / deploy
 
